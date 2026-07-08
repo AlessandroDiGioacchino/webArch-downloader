@@ -1,0 +1,14 @@
+
+{
+  "manifest_version": 3,
+  "name": "webArch Multi-Downloader",
+  "version": "1.0",
+  "description": "Scarica tutti gli allegati di webArch con un click",
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["http://eprot-fm.dippp.interno.it/eprot/page/protocollo/ingresso/email.do"],
+      "js": ["content.js"]
+    }
+  ]
+}
