@@ -1,10 +1,18 @@
 
 window.addEventListener( 'load', () => {
-  const selectAllegati = document.querySelector( 'select[name="docPrincipaleId"]');
-  const visualizzaBtn = document.querySelector( 'input[name="visualizzaAllegato"]' );
-  const formOriginale = document.getElementById( 'emailForm' );
+  const tabellaAllegati = document.querySelector( 'table[id="row"]');
+  const btnIndietro = document.querySelector(
+    'input[name="btnIndietro"]'
+  );
 
-  if ( !selectAllegati || !visualizzaBtn ) return;
+  const formOriginale = document.getElementById( 'emailForm' );
+  console.log( 'Ciao' );
+
+  if ( !tabellaAllegati || !btnIndietro ) {
+    console.log( `Tabella allegati: ${tabellaAllegati}`);
+    console.log( `Stampa Segnatura: ${btnIndietro}` );
+    return;
+  }
 
   const scaricaTuttiBtn = document.createElement( 'input' );
   scaricaTuttiBtn.type = 'button';
@@ -14,7 +22,9 @@ window.addEventListener( 'load', () => {
   scaricaTuttiBtn.style.backgroundColor = '#2ecc71';
   scaricaTuttiBtn.style.color = 'white';
 
-  visualizzaBtn.parentNode.insertBefore( scaricaTuttiBtn, visualizzaBtn.nextSibling );
+  btnIndietro.parentNode.insertBefore(
+    scaricaTuttiBtn, btnIndietro.nextSibling
+  );
 
   scaricaTuttiBtn.addEventListener( 'click', async () => {
     const options = Array.from( selectAllegati.options );
@@ -53,6 +63,63 @@ window.addEventListener( 'load', () => {
     }
   } )
 } )
+
+/*
+window.addEventListener( 'load', () => {
+  const selectAllegati = document.querySelector( 'select[name="docPrincipaleId"]');
+  const visualizzaBtn = document.querySelector( 'input[name="visualizzaAllegato"]' );
+  const formOriginale = document.getElementById( 'emailForm' );
+
+  if ( !selectAllegati || !visualizzaBtn ) return;
+
+  const scaricaTuttiBtn = document.createElement( 'input' );
+  scaricaTuttiBtn.type = 'button';
+  scaricaTuttiBtn.value = 'Scarica tutti';
+  scaricaTuttiBtn.className = 'submit';  // Come `visualizzaAllegato` di webArch
+  scaricaTuttiBtn.style.marginLeft = '10px';
+  scaricaTuttiBtn.style.backgroundColor = '#2ecc71';
+  scaricaTuttiBtn.style.color = 'white';
+
+  visualizzaBtn.parentNode.insertBefore( scaricaTuttiBtn, visualizzaBtn.nextSibling );
+
+  scaricaTuttiBtn.addEventListener( 'click', async () => {
+    const options = Array.from( selectAllegati.options );
+
+    if ( options.length === 0 ) {
+      alert( 'Nessun allegato trovato.');
+      return;
+    }
+
+    if ( !confirm( `Vuoi scaricare ${options.length} allegati?` ) ) return;
+    */
+    /*
+    for ( const option of options ) {
+      const idAllegato = option.value;
+      const nomeFile = option.text;
+
+      console.log( `Inizio download: ${nomeFile} (ID: ${idAllegato})` );
+
+      try {
+        await scaricaAllegato( idAllegato, nomeFile );
+        await new Promise( resolve => setTimeout( resolve, 800 ) );
+      } catch ( err ) {
+        console.error( `Errore nel download di ${nomeFile}:`, err );
+      }
+    }
+    */
+    /*
+    for ( let i = 0; i < options.length; i++ ) {
+      const id = options[ i ].value;
+      const nome = options[ i ].text.trim();
+
+      console.log( `Richiedo file: ${nome}` );
+
+      inviaFormMinimal( formOriginale, id );
+      await new Promise( resolve => setTimeout( resolve, 2000 ) );
+    }
+  } )
+} )
+*/
 
 function inviaFormMinimal( formOriginale, idAllegato ) {
   const iframeName = 'ifrm_' + idAllegato + '_' + Date.now();

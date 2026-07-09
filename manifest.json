@@ -7,7 +7,7 @@
   "permissions": ["activeTab"],
   "content_scripts": [
     {
-      "matches": ["http://eprot-fm.dippp.interno.it/eprot/page/protocollo/ingresso/email.do"],
+      "matches": ["http://eprot-fm.dippp.interno.it/eprot/page/protocollo/ingresso/documentoview.do"],
       "js": ["content.js"]
     }
   ]
