@@ -1,68 +1,64 @@
 
 window.addEventListener( 'load', () => {
-  const tabellaAllegati = document.querySelector( 'table[id="row"]');
-  const btnIndietro = document.querySelector(
-    'input[name="btnIndietro"]'
+  const btnSegnatura = document.querySelector(
+    'input[name="btnStampaSegnaturaProtocollo"]'
   );
 
-  const formOriginale = document.getElementById( 'emailForm' );
-  console.log( 'Ciao' );
+  const selettoreDownload = 'a[href*="downloadDocumentoPrincipale"],' +
+    'a[href*="downloadAllegatoId"]';
 
-  if ( !tabellaAllegati || !btnIndietro ) {
+  const links = document.querySelectorAll( selettoreDownload );
+
+  if ( !links.length || !btnSegnatura ) {
     console.log( `Tabella allegati: ${tabellaAllegati}`);
-    console.log( `Stampa Segnatura: ${btnIndietro}` );
+    console.log( `Stampa Segnatura: ${btnSegnatura}` );
     return;
   }
 
+  if ( links.length <= 1 ) return;
+
   const scaricaTuttiBtn = document.createElement( 'input' );
   scaricaTuttiBtn.type = 'button';
-  scaricaTuttiBtn.value = 'Scarica tutti';
+  scaricaTuttiBtn.value = `Scarica tutti (${links.length})`;
   scaricaTuttiBtn.className = 'submit';  // Come `visualizzaAllegato` di webArch
-  scaricaTuttiBtn.style.marginLeft = '10px';
+  scaricaTuttiBtn.style.marginLeft = '5px';
   scaricaTuttiBtn.style.backgroundColor = '#2ecc71';
   scaricaTuttiBtn.style.color = 'white';
 
-  btnIndietro.parentNode.insertBefore(
-    scaricaTuttiBtn, btnIndietro.nextSibling
+  btnSegnatura.parentNode.insertBefore(
+    scaricaTuttiBtn, btnSegnatura.nextSibling
   );
 
   scaricaTuttiBtn.addEventListener( 'click', async () => {
-    const options = Array.from( selectAllegati.options );
+    if ( !confirm( `Vuoi scaricare ${links.length} allegati?` ) ) return;
 
-    if ( options.length === 0 ) {
-      alert( 'Nessun allegato trovato.');
-      return;
+    scaricaTuttiBtn.disabled = true;
+
+    for ( const link of links ) {
+      if ( link.innerText.includes( '[firmato' ) ) continue;
+
+      scaricaAllegato( link );
+      await new Promise( resolve => setTimeout( resolve, 800 ) );
     }
 
-    if ( !confirm( `Vuoi scaricare ${options.length} allegati?` ) ) return;
+    scaricaTuttiBtn.disabled = false;
+  } );
+} );
 
-    /*
-    for ( const option of options ) {
-      const idAllegato = option.value;
-      const nomeFile = option.text;
+function scaricaAllegato( linkOriginale ) {
+  const anchor = document.createElement( 'a' );
+  anchor.href = linkOriginale.href;
+  anchor.style.display = 'none';
 
-      console.log( `Inizio download: ${nomeFile} (ID: ${idAllegato})` );
+  const nomeFile = linkOriginale.innerText.trim();
+  anchor.setAttribute( 'download', nomeFile );
 
-      try {
-        await scaricaAllegato( idAllegato, nomeFile );
-        await new Promise( resolve => setTimeout( resolve, 800 ) );
-      } catch ( err ) {
-        console.error( `Errore nel download di ${nomeFile}:`, err );
-      }
-    }
-    */
+  document.body.appendChild( anchor );
+  anchor.click();
 
-    for ( let i = 0; i < options.length; i++ ) {
-      const id = options[ i ].value;
-      const nome = options[ i ].text.trim();
+  document.body.removeChild( anchor );
+}
 
-      console.log( `Richiedo file: ${nome}` );
-
-      inviaFormMinimal( formOriginale, id );
-      await new Promise( resolve => setTimeout( resolve, 2000 ) );
-    }
-  } )
-} )
 
 /*
 window.addEventListener( 'load', () => {
@@ -120,53 +116,6 @@ window.addEventListener( 'load', () => {
   } )
 } )
 */
-
-function inviaFormMinimal( formOriginale, idAllegato ) {
-  const iframeName = 'ifrm_' + idAllegato + '_' + Date.now();
-  const iframe = document.createElement( 'iframe' );
-  iframe.name = iframeName;
-  iframe.style.display = 'none';
-  document.body.appendChild( iframe );
-
-  const newForm = document.createElement( 'form' );
-  newForm.method = 'POST';
-  newForm.action = formOriginale.action;
-  newForm.target = iframeName;
-  newForm.style.display = 'none';
-
-  const hiddenInputs = formOriginale.querySelectorAll( 'input[type="hidden"]');
-  hiddenInputs.forEach( input => {
-    const copy = document.createElement( 'input' );
-    copy.type = 'hidden';
-    copy.name = input.name;
-    copy.value = input.value;
-    newForm.appendChild( copy );
-  } );
-
-  const inputId = document.createElement( 'input' );
-  inputId.type = 'hidden';
-  inputId.name = 'docPrincipaleId';
-  inputId.value = idAllegato;
-  newForm.appendChild( inputId );
-
-
-  const inputAction = document.createElement( 'input' );
-  inputAction.type = 'hidden';
-  inputAction.name = 'visualizzaAllegato';
-  inputAction.value = 'Visualizza';
-  newForm.appendChild( inputAction );
-
-  document.body.appendChild( newForm );
-  newForm.submit();
-
-  setTimeout( () => {
-    if ( document.body.contains( newForm ) )
-      document.body.removeChild( newForm );
-
-    if ( document.body.contains( iframe ) )
-      document.body.removeChild( iframe );
-  }, 15000 );
-}
 
 // Funziona, ma non sui file con la virgola (bug di webArch)
 /*
