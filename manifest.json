@@ -10,5 +10,10 @@
       "matches": ["http://eprot-fm.dippp.interno.it/eprot/page/protocollo/ingresso/documentoview.do"],
       "js": ["content.js"]
     }
-  ]
+  ],
+  "icons": {
+    "16": "./icons/icon16.png",
+    "48": "./icons/icon48.png",
+    "128": "./icons/icon128.png"
+  }
 }
