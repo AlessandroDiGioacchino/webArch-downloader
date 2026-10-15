@@ -8,7 +8,7 @@
   "content_scripts": [
     {
       "matches": ["http://eprot-fm.dippp.interno.it/eprot/page/protocollo/ingresso/documentoview.do"],
-      "js": ["content.js"]
+      "js": ["vendor/jszip.min.js", "content.js"]
     }
   ],
   "icons": {
