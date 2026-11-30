@@ -36,6 +36,15 @@ window.addEventListener( 'load', () => {
       const zip = new JSZip();
 
       for ( const link of links ) {
+        if ( link.innerText.includes( ',' ) ) {
+          alert(
+            `Virgola in ${link.innerText}: `
+            + 'non è possibile procedere al download degli allegati'
+          );
+
+          return;
+        }
+
         const attachment = await fetchAttachment( link );
         if ( zip.file( attachment.name ) ) {
           attachment.name = changeDuplicatedFilename( attachment.name );
