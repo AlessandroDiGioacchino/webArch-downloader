@@ -2,7 +2,7 @@
 {
   "manifest_version": 3,
   "name": "webArch Multi-Downloader",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Scarica tutti gli allegati di webArch con un click",
   "permissions": ["activeTab"],
   "content_scripts": [
