@@ -1,5 +1,9 @@
 
 window.addEventListener( 'load', () => {
+  const numProtocollo = document.querySelector(
+    '#protocollo > div.top > table > tbody > tr > td.top_left > strong'
+  ).innerText;
+
   const segnaturaBtn = document.querySelector(
     'input[name="btnStampaSegnaturaProtocollo"]'
   );
@@ -44,7 +48,7 @@ window.addEventListener( 'load', () => {
         compression: 'DEFLATE'
       });
 
-      downloadBlob( archive, 'allegati.zip' );
+      downloadBlob( archive, `Allegati prot. ${numProtocollo}.zip` );
     } catch ( error ) {
       console.error( 'Creazione ZIP fallita:', error );
     } finally {
